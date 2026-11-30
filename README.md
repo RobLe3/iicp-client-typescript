@@ -11,7 +11,7 @@ client, send an intent, and get a routed response from an IICP node.
 You do **not** need to run a node to try the client path. Consume first,
 provide later.
 
-Works in **Node.js ≥ 18**, Deno, Bun, and modern browsers with the native Fetch API.
+The [published 0.7.109 package](https://registry.npmjs.org/@iicp%2fclient/0.7.109) declares Node.js ≥18. This development branch targets Node.js 22.x and 24.x. Deno, Bun and browser Fetch environments are not part of the coordinated Node qualification claim.
 
 ```
 urn:iicp:intent:llm:chat:v1  →  discover  →  select  →  submit
@@ -32,10 +32,25 @@ npm install @iicp/client@latest
 # pnpm add @iicp/client@latest
 ```
 
+## Which version was tested?
+
+As of 30 November 2026, npm lists `0.7.109` as the latest release. The SDK on
+this development branch reports `0.7.110`; that version number is not a release
+announcement.
+
+The [integration qualification summary](https://github.com/RobLe3/iicp-qualification/blob/2741222c39e9b6574ac758287a52e662f47819d5/reports/FINAL-QUALIFICATION-SUMMARY.md)
+records 64 accepted test groups across six components, including this SDK, on
+four operating-system and architecture targets. Those results apply to the
+original frozen candidate and its assigned scenarios, not to later changes on
+this branch. They do not establish production readiness.
+For changes after the frozen campaign, see the [September–November engineering report](https://github.com/RobLe3/iicp-qualification/blob/main/reports/QUALITY-PROGRESS-2026-09-TO-2026-11.md).
+
+The [runtime check](https://github.com/RobLe3/iicp-client-typescript/pull/127) binds Node support to the package manifest and lockfile. The [provider container](https://github.com/RobLe3/iicp-client-typescript/pull/128) follows the supported runtime. Earlier work [bounded HTTP task request and response bodies](https://github.com/RobLe3/iicp-client-typescript/pull/114) and [corrected Windows artifact launch and trust-store permissions](https://github.com/RobLe3/iicp-client-typescript/pull/117).
+
 ## One-line test
 
 ```bash
-npm install -g @iicp/client@0.7.107 --registry=https://registry.npmjs.org
+npm install -g @iicp/client@0.7.109 --registry=https://registry.npmjs.org
 iicp-node query "Hello, mesh."
 ```
 
@@ -201,7 +216,7 @@ const reply = await new IicpClient().chat([
 Existing OpenAI-compatible tools:
 
 ```bash
-npm install -g @iicp/client@0.7.107 --registry=https://registry.npmjs.org
+npm install -g @iicp/client@0.7.109 --registry=https://registry.npmjs.org
 iicp-node proxy
 export OPENAI_BASE_URL=http://127.0.0.1:9483/v1
 ```
