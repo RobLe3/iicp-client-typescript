@@ -43,6 +43,7 @@ records 64 accepted test groups across six components, including this SDK, on
 four operating-system and architecture targets. Those results apply to the
 original frozen candidate and its assigned scenarios, not to later changes on
 this branch. They do not establish production readiness.
+For changes after the frozen campaign, see the [September–November engineering report](https://github.com/RobLe3/iicp-qualification/blob/main/reports/QUALITY-PROGRESS-2026-09-TO-2026-11.md).
 
 The [runtime check](https://github.com/RobLe3/iicp-client-typescript/pull/127) binds Node support to the package manifest and lockfile. The [provider container](https://github.com/RobLe3/iicp-client-typescript/pull/128) follows the supported runtime. Earlier work [bounded HTTP task request and response bodies](https://github.com/RobLe3/iicp-client-typescript/pull/114) and [corrected Windows artifact launch and trust-store permissions](https://github.com/RobLe3/iicp-client-typescript/pull/117).
 
